@@ -32,6 +32,7 @@ Dienst gekündigt) diese Tabelle im selben Pull Request nachführen.
 | **Sanity** | CMS: Inhalte, Bilder, Studio | <https://www.sanity.io/manage> → Projekt `j2uq9efj` (Organisation `ofwcx1pff`) | Login `register@ruosch.me` (Yves, persönlich) | Yves | 0 (Free; Growth-Trial bis ca. 2026-11-02) | ✅ |
 | **Wix** | Alte Website, Domain `wintistars.ch` inkl. DNS, altes Postfach | <https://manage.wix.com> → Website «ehcwintistars» | Login: _zu ergänzen_ | Yves hat Zugriff, weitere: _zu ergänzen_ | ca. 200 CHF/Jahr | Wird nach dem Go-live gekündigt |
 | **GMX** | Club-Postfach `ehcwintistars@gmx.ch` (Ziel für `info@wintistars.ch` und das Kontaktformular) | <https://www.gmx.ch> → Mein Account | Konto `ehcwintistars@gmx.ch` (Absendername «EHC Wintistars»); Kontoinhaber und Wiederherstellung noch Michael Holzer (nicht mehr im Club) | Michael Holzer, Yves | 0 (FreeMail) | ✅ in Gebrauch, Konto absichern (siehe projekt.md Punkt 12) |
+| **Resend** | Versand des Kontaktformulars (E-Mail an das Club-Postfach) | <https://resend.com> → API keys | Konto `ehcwintistars@gmx.ch` (muss diese Adresse bleiben, solange keine Domain verifiziert ist: Resend liefert sonst nur an die Konto-Adresse) | Yves | 0 (Free) | ✅ seit 2026-11-28 |
 | **Domain-Registrar** (nach Wix) | `wintistars.ch` | _zu ergänzen_ (z. B. Infomaniak, Hostpoint) | Club-Konto `ehcwintistars@gmx.ch` | – | ca. 15–20 CHF/Jahr | Geplant |
 | **Swiss Ice Hockey** | Spielplan Meisterschaft (öffentlicher CSV-Export) | Link in Studio → Spielplan → Einstellungen | Kein Konto nötig | – | 0 | ✅ |
 
@@ -54,7 +55,7 @@ Werte stehen nie im Repo. Website-Build und `npm run dev` brauchen keine davon.
 | Deploy-Hook `sanity-publish` | Cloudflare → Pages → `wintistars` → Settings → Builds | Löst nur einen Build aus | Ziel des Sanity-Webhooks |
 | Sanity-Webhook «Cloudflare Rebuild» | sanity.io/manage → Projekt → API → Webhooks | – | Rebuild bei Veröffentlichung im Studio |
 | GitHub-App «Cloudflare Workers and Pages» | GitHub → Organisation `Wintistars` → Settings → GitHub Apps | Nur Repo `website` | Cloudflare liest den Code |
-| `RESEND_API_KEY`, `KONTAKT_AN`, `KONTAKT_VON` | Cloudflare → Pages → `wintistars` → Settings → Variables and Secrets | Senden über Resend | Kontaktformular – nicht gesetzt; nach dem DNS-Umzug setzen, `KONTAKT_AN` = `ehcwintistars@gmx.ch` |
+| `RESEND_API_KEY`, `KONTAKT_AN`, `KONTAKT_VON` | Cloudflare → Pages → `wintistars` → Settings → Variables and Secrets | Senden über Resend | Kontaktformular – `RESEND_API_KEY` (Secret, Resend-Key «Website Kontaktformular», nur Sendezugriff) und `KONTAKT_AN` = `ehcwintistars@gmx.ch` gesetzt (2026-11-28). `KONTAKT_VON` bewusst leer: ohne verifizierte Domain sendet Resend nur als `onboarding@resend.dev` und nur an die Adresse des Resend-Kontos. Nach dem DNS-Umzug Domain bei Resend verifizieren und `KONTAKT_VON` setzen |
 
 Tokens verwalten/widerrufen: sanity.io/manage → Projekt → API → Tokens. Den lokalen Token mit allen Rollen nie als
 GitHub-Secret verwenden. Die Hook-URLs sind geheim (wer sie kennt, kann Builds auslösen).
