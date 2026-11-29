@@ -1,7 +1,8 @@
 // Cloudflare Pages Function: POST /api/kontakt – leitet das Kontaktformular per E-Mail weiter (über Resend).
 // Einrichtung (Cloudflare → Pages → wintistars → Settings → Variables and Secrets, Production):
 //   RESEND_API_KEY  (Secret)  API-Key von https://resend.com
-//   KONTAKT_AN                Empfänger, z. B. vorstand@wintistars.ch
+//   KONTAKT_AN                Empfänger, z. B. vorstand@wintistars.ch. Ohne KONTAKT_VON nur die Adresse des Resend-Kontos:
+//                             Der Test-Absender onboarding@resend.dev liefert an keine andere Adresse (403).
 //   KONTAKT_VON   (optional)  Absender mit bei Resend verifizierter Domain, z. B. «Website EHC Wintistars <website@wintistars.ch>»
 // Fehlt die Einrichtung, antwortet die Function mit 503 und das Formular zeigt die Kontakt-E-Mail aus Sanity an.
 

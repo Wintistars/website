@@ -92,9 +92,12 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
 10. [ ] Editoren im Sanity-Projekt einladen
 11. [x] Design: Entwurf B «Taktiktafel» gewählt und umgesetzt (2026-10-04), Entwürfe A/C entfernt
    - [ ] Logo als Vektordatei (aktuell Rasterbild-Platzhalter `public/logo-platzhalter.webp`); Favicons (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) sind daraus zugeschnitten und beim Austausch neu zu erzeugen
-   - [ ] Kontaktformular aktivieren: Versand über Resend (Code vorhanden), Empfänger `KONTAKT_AN` = `ehcwintistars@gmx.ch`.
-     Braucht eine bei Resend verifizierte Domain → nach dem DNS-Umzug (Punkt 13). Bis dahin zeigt das Formular bei Fehlern
-     die Kontakt-E-Mail aus «Club – Allgemein» an.
+   - [x] Kontaktformular aktiviert (2026-11-28): Versand über Resend, Empfänger `KONTAKT_AN` = `ehcwintistars@gmx.ch`.
+     Ohne eigene Domain: Das Resend-Konto läuft auf `ehcwintistars@gmx.ch`, Absender ist `onboarding@resend.dev` – Resend
+     liefert so nur an die Konto-Adresse, also genau ans Club-Postfach. Antworten gehen per Reply-To an die Besucher.
+     Schlägt der Versand fehl, zeigt das Formular die Kontakt-E-Mail aus «Club – Allgemein» an.
+   - [ ] Nach dem DNS-Umzug (Punkt 12): Domain `wintistars.ch` bei Resend verifizieren und `KONTAKT_VON` setzen
+     (z. B. `website@wintistars.ch`). Ausweichlösung, falls Resend den Test-Absender einschränkt: Web3Forms.
 12. [ ] E-Mail (Entscheid 2026-11-03: GMX `ehcwintistars@gmx.ch`)
    - Stand 2026-11-03 (geprüft im Postfach): 103 Mails mit Ordnern, Wix-Kontaktformular liefert hierhin; Kontoinhaber und
      Absendername Michael Holzer, Wiederherstellung nur über seine private Hotmail-Adresse, keine Mobilnummer,
