@@ -98,8 +98,10 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
      Ohne eigene Domain: Das Resend-Konto läuft auf `ehcwintistars@gmx.ch`, Absender ist `onboarding@resend.dev` – Resend
      liefert so nur an die Konto-Adresse, also genau ans Club-Postfach. Antworten gehen per Reply-To an die Besucher.
      Schlägt der Versand fehl, zeigt das Formular die Kontakt-E-Mail aus «Club – Allgemein» an.
-   - [ ] Nach dem DNS-Umzug (Punkt 12): Domain `wintistars.ch` bei Resend verifizieren und `KONTAKT_VON` setzen
-     (z. B. `website@wintistars.ch`). Ausweichlösung, falls Resend den Test-Absender einschränkt: Web3Forms.
+   - [x] Eigener Absender (2026-11-30): Domain `wintistars.ch` bei Resend verifiziert (Region Irland, kein Tracking),
+     `KONTAKT_VON` = `Website EHC Wintistars <website@wintistars.ch>` gesetzt. Testnachricht landet im GMX-Posteingang
+     statt im Spam. DNS-Einträge dazu in Cloudflare: TXT `resend._domainkey`, CNAME `send` und `rsend` (DNS only),
+     TXT `_dmarc` (`v=DMARC1; p=none;`). Ausweichlösung, falls Resend ausfällt: Web3Forms.
 12. [ ] E-Mail (Entscheid 2026-11-03: GMX `ehcwintistars@gmx.ch`)
    - Stand 2026-11-03 (geprüft im Postfach): 103 Mails mit Ordnern, Wix-Kontaktformular liefert hierhin; Kontoinhaber und
      Absendername Michael Holzer, Wiederherstellung nur über seine private Hotmail-Adresse, keine Mobilnummer,
@@ -116,13 +118,18 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
      (3 × A `185.230.63.x`, CNAME `www` → `cdn3.wixdns.net`, `m` → `www86.wixdns.net`), alle «DNS only», damit die
      alte Wix-Website unverändert weiterläuft
    - [x] Email Routing: Ziel `ehcwintistars@gmx.ch` bestätigt, Regel `info@wintistars.ch` → `ehcwintistars@gmx.ch` aktiv
-   - [ ] Nameserver bei Swizzonic AG (ehemals switchplus, <https://controlpanel.swizzonic.ch>) ersetzen: heute
-     `ns12/ns13.wixdns.net`, neu `igor.ns.cloudflare.com` und `penny.ns.cloudflare.com` (DNSSEC ist aus). In Wix geht
-     das nicht – Wix führt die Domain als «von Drittanbieter verwaltet, über DNS verbunden».
-     **Blockiert (2026-11-03):** Swizzonic-Login unbekannt; Passwort muss zurückgesetzt werden, vorher klären, wem die
-     Login-E-Mail gehört (Swizzonic-Mail von 2019 ging an `ehcwintistars@gmx.ch`)
-   - [ ] Sobald die Zone aktiv ist: Cloudflare → Email Routing → Settings → «Add missing records» (MX, SPF, DKIM),
-     Test-Mail an `info@` schicken, dann Kontakt-E-Mail in «Club – Allgemein» auf `info@wintistars.ch` umstellen
+   - [x] Nameserver bei Swizzonic AG (ehemals switchplus, <https://controlpanel.swizzonic.ch>) ersetzt (2026-11-30):
+     vorher `ns12/ns13.wixdns.net`, neu `igor.ns.cloudflare.com` und `penny.ns.cloudflare.com` (DNSSEC ist aus).
+     Zone in Cloudflare seither «active»; die Wix-Einträge laufen dort unverändert weiter, die alte Website bleibt
+     bis zum Go-live erreichbar. Swizzonic-Konto: Inhaber Marco Wick (Kundennummer MW171-CH), Konto-E-Mail seit
+     2026-11-30 `ehcwintistars@gmx.ch`. Für DNS-Konfiguration und Kontoänderungen schickt Swizzonic einen
+     Einmal-Code an diese Adresse. DNS-Änderung im klassischen Control Panel: Domain und DNS → DNS-Konfiguration
+     (das neue Dashboard zeigt für die Domain nur einen Fehler)
+   - [x] Email Routing: «Add missing records» ausgeführt (2026-11-30) – MX `route1–3.mx.cloudflare.net`, SPF und DKIM
+     `cf2024-1._domainkey` sind gesetzt
+   - [ ] Test-Mail an `info@wintistars.ch` schicken (von einer fremden Adresse), dann Kontakt-E-Mail in
+     «Club – Allgemein» auf `info@wintistars.ch` umstellen
+   - [ ] Swizzonic: Zwei-Faktor-Anmeldung aktivieren und Kontoinhaber klären (heute Marco Wick privat)
    - [ ] Logins von Sanity, Cloudflare (heute `register@ruosch.me`), GitHub auf `ehcwintistars@gmx.ch` umstellen –
      erst wenn das GMX-Konto abgesichert ist (sonst kann der bisherige Inhaber via Passwort-Reset alles übernehmen).
      Wo möglich zuerst als zweites Admin-Konto einladen statt Login-Adresse ändern
