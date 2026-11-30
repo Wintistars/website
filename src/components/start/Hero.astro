@@ -280,9 +280,9 @@ const HF_PUNKTE: P[] = [
     </svg>
     <svg class="zuege" viewBox="-300 -150 600 300" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="d-sp-navy" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2d3550" />
-          <stop offset="1" stop-color="#1c2232" />
+        <linearGradient id="d-sp-schwarz" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2f3136" />
+          <stop offset="1" stop-color="#17181b" />
         </linearGradient>
         {
           HERO_SETS.flatMap((set) =>
@@ -340,6 +340,8 @@ const HF_PUNKTE: P[] = [
                     <circle class="sp-rand" r="7.8" />
                     <text class="sp-nr" y="0.5">{HERO_NR[k]}</text>
                   </g>
+                  {/* grössere, unsichtbare Klickfläche: ein Klick öffnet die Spielerkarte */}
+                  <circle class="sp-treffer" r="14" />
                 </g>
               ))}
             </g>
@@ -662,6 +664,18 @@ const HF_PUNKTE: P[] = [
         amAufbereiten = false;
         putzpause(false);
       });
+    });
+  }
+
+  // ---------- Hero: Klick auf einen Magneten öffnet die Spielerkarte ----------
+  // Die Karte gehört zur Kadertafel (TeamBand) und hört auf «wb-spielerkarte» (detail = Rückennummer).
+  // Nur für Maus/Touch: Die Taktiktafel ist dekorativ (aria-hidden); per Tastatur führt die Kadertafel zur Karte.
+  const kartenFeld = document.querySelector<HTMLElement>('[data-feld]');
+  if (kartenFeld && document.querySelector('[data-kt-dialog]')) {
+    kartenFeld.classList.add('sp-klickbar');
+    kartenFeld.addEventListener('click', (e) => {
+      const nr = (e.target as Element).closest('.sp')?.querySelector('.sp-nr')?.textContent?.trim();
+      if (nr) document.dispatchEvent(new CustomEvent('wb-spielerkarte', { detail: nr }));
     });
   }
 

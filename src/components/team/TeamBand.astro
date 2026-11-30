@@ -1,5 +1,5 @@
 ---
-// Team-Band: randlose Navy-Fläche, im Hintergrund dreht die Eismaschine ihre Runden.
+// Team-Band: randlose schwarze Fläche, im Hintergrund dreht die Eismaschine ihre Runden.
 // Davor Teamfoto und Kadertafel (alle Spieler gleichwertig nach Rückennummer, keine Aufstellung);
 // ein Klick auf einen Spieler öffnet die Spielerkarte.
 import SektionKopf from '../SektionKopf.astro';
@@ -55,7 +55,7 @@ const farbe = (s: KaderSpieler) => (s.position === 'torhueter' ? 'g' : s.positio
   <!-- Im Hintergrund dreht die Eismaschine gemächlich ihre Runden und hinterlässt eine nasse Spur -->
   <div class="tb-hinter" aria-hidden="true" data-tb-zb>
     <canvas class="tb-wasser" data-tb-wasser></canvas>
-    <div class="tb-zb"><Eismaschine logo={LOGO} richtung={1} /></div>
+    <div class="tb-zb"><Eismaschine logo={LOGO} richtung={1} farbe="sand" /></div>
   </div>
   <div class="wrap tb-innen">
   <SektionKopf kicker="Kader" titel="Das Team" id="team-titel">
@@ -459,6 +459,16 @@ const farbe = (s: KaderSpieler) => (s.position === 'torhueter' ? 'g' : s.positio
         ktDialog.showModal();
       }),
     );
+    // Ein Magnet auf der Taktiktafel im Hero öffnet die Karte zur selben Rückennummer. Kein Fokus zurück auf die
+    // Kadertafel, sonst würde die Seite beim Schliessen dorthin springen.
+    document.addEventListener('wb-spielerkarte', (e) => {
+      const nr = String((e as CustomEvent<string>).detail);
+      const i = spieler.findIndex((m) => m.dataset.nr === nr);
+      if (i < 0) return;
+      opener = null;
+      zeige(i);
+      ktDialog.showModal();
+    });
     /** Schliessen und den Fokus zurück auf den Magneten setzen, der die Karte geöffnet hat */
     const schliessen = () => {
       ktDialog.close();

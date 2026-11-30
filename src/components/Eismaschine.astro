@@ -1,18 +1,22 @@
 ---
 // Eismaschine in Draufsicht, nach dem Referenzfoto einer echten Maschine.
 // Front zeigt nach rechts (richtung 1) oder – um 180° gedreht – nach links (-1).
-// Aufbau von vorne nach hinten: grosser, kantiger weisser Schneetank (ca. 60 % der Länge) auf navy Unterbau mit
+// Aufbau von vorne nach hinten: grosser, kantiger weisser Schneetank (ca. 60 % der Länge) auf dunklem Unterbau mit
 // Scheinwerfern an den vorderen Ecken; hinten der seitlich versetzte offene Fahrerplatz (in Fahrtrichtung rechts),
 // daneben eine niedrige Abdeckung; ganz hinten der breite Conditioner mit Abzieher und dunklem, nassem Tuch.
-// Farben: nur Weiss, Navy und Grau/Schwarz. Das Logo sitzt gross auf dem Tank und steht immer aufrecht.
+// Farben: Weiss und Grau/Schwarz; der Unterbau ist schwarz (Standard, auf dem Eis) oder mit `farbe="sand"` in der
+// Logofarbe Sand, damit sich die Maschine auf dunklen Flächen (Team-Band) abhebt. Das Logo sitzt gross auf dem Tank und steht immer aufrecht.
 // Mit `defs` werden nur die gemeinsamen Verläufe/Filter ausgegeben (einmal pro Seite).
 interface Props {
   logo?: string;
   richtung?: 1 | -1;
+  farbe?: 'schwarz' | 'sand';
   defs?: boolean;
   class?: string;
 }
-const { logo = '', richtung = 1, defs = false, class: klasse } = Astro.props;
+const { logo = '', richtung = 1, farbe = 'schwarz', defs = false, class: klasse } = Astro.props;
+const unterbau = farbe === 'sand' ? 'url(#e-zb-body-sand)' : 'url(#e-zb-body)';
+const abdeckung = farbe === 'sand' ? '#b3976a' : '#2e3035';
 
 // viewBox: x von -152 (Tuchende) bis 112 (Front), y von -64 bis 64; Conditioner y ±60, Abzieher bei x -134
 const SPIEGEL = -40; // x' = SPIEGEL - x
@@ -28,9 +32,14 @@ const schattenX = (richtung === -1 ? SPIEGEL - 110 : -134) + 4;
     <svg class="zb-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="e-zb-body" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stop-color="#2f3a58" />
-          <stop offset="0.5" stop-color="#1c2232" />
-          <stop offset="1" stop-color="#121726" />
+          <stop offset="0" stop-color="#34363c" />
+          <stop offset="0.5" stop-color="#17181b" />
+          <stop offset="1" stop-color="#131417" />
+        </linearGradient>
+        <linearGradient id="e-zb-body-sand" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#dcc397" />
+          <stop offset="0.5" stop-color="#caad7c" />
+          <stop offset="1" stop-color="#a88c5c" />
         </linearGradient>
         <linearGradient id="e-zb-tank-kante" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stop-color="#f4f6f8" />
@@ -80,8 +89,8 @@ const schattenX = (richtung === -1 ? SPIEGEL - 110 : -134) + 4;
   ) : (
     <svg class:list={['zb-svg', klasse]} viewBox="-152 -64 264 128" aria-hidden="true" focusable="false">
       {/* Schatten aufs Eis */}
-      <rect x={schattenX} y="-50" width="244" height="110" rx="20" fill="#0b1626" fill-opacity="0.26" filter="url(#e-zb-schatten)" />
-      <rect x={schattenX - 2} y="-53" width="244" height="108" rx="12" fill="#0b1626" fill-opacity="0.2" filter="url(#e-zb-kontakt)" />
+      <rect x={schattenX} y="-50" width="244" height="110" rx="20" fill="#0e0f12" fill-opacity="0.26" filter="url(#e-zb-schatten)" />
+      <rect x={schattenX - 2} y="-53" width="244" height="108" rx="12" fill="#0e0f12" fill-opacity="0.2" filter="url(#e-zb-kontakt)" />
 
       <g transform={spiegeln}>
         {/* ---------- Conditioner hinten ---------- */}
@@ -93,8 +102,8 @@ const schattenX = (richtung === -1 ? SPIEGEL - 110 : -134) + 4;
         <path d="M-143 -44 V-20 M-144 6 V28" stroke="#fff" stroke-opacity="0.18" stroke-width="0.8" stroke-linecap="round" />
         {/* Abzieher (Stahl) */}
         <rect x="-137" y="-60" width="6" height="120" rx="1.6" fill="url(#e-zb-stahl)" />
-        {/* Rahmen navy */}
-        <rect x="-132" y="-60" width="20" height="120" rx="3.5" fill="url(#e-zb-body)" />
+        {/* Rahmen in Unterbaufarbe */}
+        <rect x="-132" y="-60" width="20" height="120" rx="3.5" fill={unterbau} />
         <path d="M-131 -59 H-113" stroke="#fff" stroke-opacity="0.2" stroke-width="0.8" />
         <path d="M-122 -55 V55" stroke="#0b0e15" stroke-opacity="0.6" stroke-width="0.8" />
         <g fill="#3a404a">
@@ -115,8 +124,8 @@ const schattenX = (richtung === -1 ? SPIEGEL - 110 : -134) + 4;
           <rect x="44" y="46" width="32" height="10" rx="4" />
         </g>
 
-        {/* ---------- Unterbau navy ---------- */}
-        <rect x="-112" y="-51" width="222" height="102" rx="9" fill="url(#e-zb-body)" />
+        {/* ---------- Unterbau (schwarz oder sand) ---------- */}
+        <rect x="-112" y="-51" width="222" height="102" rx="9" fill={unterbau} />
         <rect x="-112" y="-51" width="222" height="102" rx="9" fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="0.9" />
         {/* Stossstange vorne, Scheinwerfer an den Ecken */}
         <rect x="106" y="-42" width="5" height="84" rx="2.4" fill="#0e1119" />
@@ -134,21 +143,21 @@ const schattenX = (richtung === -1 ? SPIEGEL - 110 : -134) + 4;
 
         {/* ---------- Fahrerplatz hinten, in Fahrtrichtung rechts ---------- */}
         {/* niedrige Abdeckung auf der anderen Seite */}
-        <rect x="-106" y="-45" width="62" height="40" rx="5" fill="#2a3350" />
+        <rect x="-106" y="-45" width="62" height="40" rx="5" fill={abdeckung} />
         <rect x="-106" y="-45" width="62" height="40" rx="5" fill="none" stroke="#fff" stroke-opacity="0.1" stroke-width="0.8" />
         <path d="M-98 -36 H-54 M-98 -30 H-54" stroke="#0b0e15" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" />
         {/* Fahrerbereich */}
         <rect x="-106" y="2" width="64" height="44" rx="6" fill="#0d111a" />
         {/* Armaturenpult vor dem Fahrer */}
-        <rect x="-52" y="6" width="8" height="36" rx="2.5" fill="#262c3a" />
+        <rect x="-52" y="6" width="8" height="36" rx="2.5" fill="#2a2c31" />
         {/* Sitz mit Rückenlehne */}
         <rect x="-102" y="9" width="8" height="30" rx="3" fill="#2b313d" />
-        <rect x="-95" y="11" width="18" height="26" rx="4" fill="#1f2430" />
+        <rect x="-95" y="11" width="18" height="26" rx="4" fill="#222327" />
         {/* Fahrer: Arme zum Lenkrad, Schultern, Helm */}
         <path d="M-85 12 Q-75 13 -65.5 16.5 M-85 36 Q-75 35 -65.5 31.5" stroke="url(#e-zb-jacke)" stroke-width="4.4" stroke-linecap="round" fill="none" />
         <ellipse cx="-87" cy="24" rx="8" ry="14" fill="url(#e-zb-jacke)" />
         <circle cx="-85.5" cy="24" r="7.6" fill="url(#e-zb-helm)" />
-        <path d="M-80.8 18.8 A7 7 0 0 1 -80.8 29.2" stroke="#1c2232" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        <path d="M-80.8 18.8 A7 7 0 0 1 -80.8 29.2" stroke="#17181b" stroke-width="2.2" fill="none" stroke-linecap="round" />
         {/* Lenkrad */}
         <ellipse cx="-63" cy="24" rx="3" ry="9.5" fill="none" stroke="#06080c" stroke-width="2.4" />
         <path d="M-63 24 H-53" stroke="#06080c" stroke-width="2" />
@@ -156,9 +165,9 @@ const schattenX = (richtung === -1 ? SPIEGEL - 110 : -134) + 4;
 
       {/* Logo gross und zentriert auf dem Tankdeckel (ca. 60 % der Tankbreite), immer aufrecht */}
       <g transform={`translate(${logoX} 0)`}>
-        <circle r="30" fill="#1c2232" fill-opacity="0.18" transform="translate(0.6 1.4)" />
+        <circle r="30" fill="#17181b" fill-opacity="0.18" transform="translate(0.6 1.4)" />
         <circle r="29" fill="#ffffff" />
-        <circle r="29" fill="none" stroke="#1c2232" stroke-width="1.6" />
+        <circle r="29" fill="none" stroke="#17181b" stroke-width="1.6" />
         {logo && <image href={logo} x="-25.6" y="-25.6" width="51.2" height="51.2" clip-path="url(#e-zb-logo-clip)" />}
       </g>
     </svg>
