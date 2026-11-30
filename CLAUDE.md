@@ -77,7 +77,7 @@ GitHub-Secrets: `SANITY_AUTH_TOKEN` (Studio-Deploy), `CLOUDFLARE_DEPLOY_HOOK` (t
 
 ## Betrieb & Deployment
 
-- Live (bis Domain umgehängt ist): <https://wintistars.pages.dev>. Cloudflare Pages baut bei jedem Push auf `main`,
+- Live: <https://www.wintistars.ch> (seit 2026-11-30; `wintistars.ch` leitet auf `www` um, <https://wintistars.pages.dev> bleibt erreichbar). Cloudflare Pages baut bei jedem Push auf `main`,
   bei Veröffentlichung im Studio (Sanity-Webhook → Deploy-Hook) und per `.github/workflows/rebuild.yml` (täglich).
 - Studio: `.github/workflows/studio-deploy.yml` deployt bei Änderungen unter `studio/`. Der Studio-Build liest die
   Root-`tsconfig.json` (erweitert `astro/tsconfigs/strict`) → in CI immer auch `npm ci` im Root.

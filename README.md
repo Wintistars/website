@@ -3,7 +3,7 @@
 Club-Website des EHC Wintistars (Winterthur). Astro (statisch) + Sanity (CMS) + Cloudflare Pages.
 Hintergrund, Entscheide und Status: [docs/projekt.md](docs/projekt.md).
 
-Live (Vorschau-Domain): <https://wintistars.pages.dev> · Studio für Editoren: <https://wintistars.sanity.studio>
+Live: <https://www.wintistars.ch> (Pages-Adresse: <https://wintistars.pages.dev>) · Studio für Editoren: <https://wintistars.sanity.studio>
 
 ## Aufbau
 
@@ -11,7 +11,7 @@ Live (Vorschau-Domain): <https://wintistars.pages.dev> · Studio für Editoren: 
  Editoren ──► Sanity Studio (wintistars.sanity.studio) ──► Sanity (Inhalte, Bilder)
                                     │ Veröffentlichen → Webhook
                                     ▼
- GitHub (Code) ──Push auf main──► Cloudflare Pages ──Build──► wintistars.pages.dev (später wintistars.ch)
+ GitHub (Code) ──Push auf main──► Cloudflare Pages ──Build──► www.wintistars.ch (und wintistars.pages.dev)
    │ GitHub Actions: täglicher Rebuild,                ▲
    │ Studio-Deploy                                     │ Spielplan (CSV-Export, kein Konto)
    └───────────────────────────────────────────────────┘ Swiss Ice Hockey (sihf.ch)
