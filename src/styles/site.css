@@ -50,6 +50,8 @@ section[id] {
   --schwarz-2: #26282d;
   --braun: #8e511c;
   --braun-text: #8e511c;
+  /* Helleres Braun: Hover des braunen Knopfs, Glanz der Torhüter-Magnete */
+  --braun-hell: #a5541f;
   --sand: #caad7c;
   --creme: #f0e6d4;
   --rot: #b83a2b;
@@ -58,6 +60,15 @@ section[id] {
   --ink-3: #6e7077;
   --linie: rgb(23 24 27 / 0.13);
   --papier: #ffffff;
+  /* Neutrale Platzhalterfläche (Chips, Bildflächen ohne Bild) */
+  --flaeche: #eef0ee;
+  /* Dunkle Flächen (Team-Band, Fuss, Spielerkarte): ein Glanzton, eine Akzentfarbe (Sand), Text in Crème,
+     dieselben Eisfeld-Linien */
+  --schwarz-glanz: #2e3035;
+  --creme-leise: rgb(240 230 212 / 0.7);
+  --dunkel-linie: rgb(240 230 212 / 0.07);
+  --dunkel-rot: rgb(216 67 60 / 0.14);
+  --dunkel-blau: rgb(98 140 220 / 0.14);
   --f-titel: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
   --f-text: 'Instrument Sans Variable', system-ui, sans-serif;
   --f-marker: 'Permanent Marker', 'Comic Sans MS', cursive;
@@ -224,8 +235,8 @@ section[id] {
   color: #fff;
 }
 .knopf-braun:hover {
-  background: #a5541f;
-  border-color: #a5541f;
+  background: var(--braun-hell);
+  border-color: var(--braun-hell);
 }
 .knopf-klein {
   min-height: 40px;
@@ -1191,7 +1202,7 @@ section[id] {
   display: inline-block;
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
-  background: #eef0f4;
+  background: var(--flaeche);
   color: var(--ink-2);
   font: 600 0.75rem/1 var(--f-text);
 }
@@ -1508,7 +1519,7 @@ a.karte-link:hover {
 .karte-bild {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #eef0ee;
+  background: var(--flaeche);
 }
 .karte-bild img {
   width: 100%;
@@ -1670,7 +1681,7 @@ a.karte-link:hover {
   overflow: hidden;
   margin-block: clamp(1.5rem, 3vw, 2.5rem);
   padding-block: clamp(3rem, 6vw, 5rem);
-  background: radial-gradient(120% 120% at 80% 0%, #2c2e33 0%, var(--schwarz) 60%);
+  background: radial-gradient(120% 120% at 80% 0%, var(--schwarz-glanz) 0%, var(--schwarz) 60%);
   color: var(--creme);
 }
 .tb-motiv {
@@ -1680,7 +1691,7 @@ a.karte-link:hover {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: rgb(240 230 212 / 0.07);
+  stroke: var(--dunkel-linie);
   stroke-width: 2;
   pointer-events: none;
 }
@@ -1689,29 +1700,29 @@ a.karte-link:hover {
   display: none;
 }
 .tb-rot {
-  stroke: rgb(216 67 60 / 0.1);
+  stroke: var(--dunkel-rot);
   stroke-width: 6;
 }
 .tb-blau {
-  stroke: rgb(98 140 220 / 0.1);
+  stroke: var(--dunkel-blau);
   stroke-width: 6;
 }
 .tb-torlinie {
-  stroke: rgb(216 67 60 / 0.1);
+  stroke: var(--dunkel-rot);
 }
 .tb-punkt {
   fill: rgb(240 230 212 / 0.1);
   stroke: none;
 }
 .team-band .kicker {
-  color: #e3946a;
+  color: var(--sand);
 }
 .team-band .h2 {
   color: var(--creme);
 }
 .team-band .mehr {
   color: var(--creme);
-  border-bottom-color: #e3946a;
+  border-bottom-color: var(--sand);
 }
 .team-band .mehr:hover {
   color: #fff;
@@ -1854,7 +1865,7 @@ a.karte-link:hover {
 .kt-g {
   --mf: var(--braun);
   color: #fff;
-  background: linear-gradient(180deg, #a8672f 0%, var(--braun) 100%);
+  background: linear-gradient(180deg, var(--braun-hell) 0%, var(--braun) 100%);
   box-shadow:
     inset 0 0 0 1.5px rgb(255 255 255 / 0.18),
     0 2px 3px rgb(0 0 0 / 0.35),
@@ -1892,8 +1903,8 @@ a.karte-link:hover {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--rot);
-  color: #fff;
+  background: var(--sand);
+  color: var(--schwarz);
   font: 800 0.8rem/1 var(--f-titel);
   box-shadow:
     0 0 0 2px var(--schwarz),
@@ -1937,7 +1948,7 @@ a.karte-link:hover {
 }
 a.kt-spieler:hover .kt-nachname {
   text-decoration: underline;
-  text-decoration-color: #e3946a;
+  text-decoration-color: var(--sand);
 }
 @media (prefers-reduced-motion: no-preference) {
   .d-js .kadertafel.rv {
@@ -1985,7 +1996,7 @@ a.kt-spieler:hover .kt-nachname {
   text-align: center;
   color: var(--ink-3);
   background:
-    linear-gradient(160deg, #eef1f4, #e4e8ee);
+    linear-gradient(160deg, var(--flaeche), #e4e7e3);
 }
 .foto-titel {
   margin-top: 0.3rem;
@@ -2086,7 +2097,7 @@ a.kt-spieler:hover .kt-nachname {
   align-items: center;
   justify-content: flex-end;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 10%, #303238 0%, var(--schwarz) 70%);
+  background: radial-gradient(120% 90% at 50% 10%, var(--schwarz-glanz) 0%, var(--schwarz) 70%);
 }
 .ktd-platz[hidden] {
   display: none;
@@ -2101,7 +2112,7 @@ a.kt-spieler:hover .kt-nachname {
   color: rgb(240 230 212 / 0.07);
 }
 .kt-dialog[data-rolle='g'] .ktd-platz-nr {
-  color: rgb(227 148 106 / 0.14);
+  color: rgb(202 173 124 / 0.14);
 }
 .ktd-silhouette {
   position: relative;
@@ -2434,7 +2445,7 @@ a.kt-spieler:hover .kt-nachname {
 }
 .kf-fehler {
   font-size: 0.85rem;
-  color: #b0221c;
+  color: var(--rot);
 }
 .kf-fuss {
   display: flex;
@@ -2528,8 +2539,8 @@ a.kt-spieler:hover .kt-nachname {
   position: relative;
   margin-top: clamp(1.5rem, 4vw, 3rem);
   overflow: hidden;
-  background: radial-gradient(120% 140% at 88% 0%, #2e3035 0%, var(--schwarz) 58%);
-  color: #fff;
+  background: radial-gradient(120% 140% at 88% 0%, var(--schwarz-glanz) 0%, var(--schwarz) 58%);
+  color: var(--creme);
 }
 .fuss-motiv {
   position: absolute;
@@ -2538,20 +2549,20 @@ a.kt-spieler:hover .kt-nachname {
   width: 600px;
   height: 100%;
   fill: none;
-  stroke: rgb(255 255 255 / 0.07);
+  stroke: var(--dunkel-linie);
   stroke-width: 2.5;
   pointer-events: none;
 }
 .fm-rot {
-  stroke: rgb(184 58 43 / 0.22);
+  stroke: var(--dunkel-rot);
   stroke-width: 7;
 }
 .fm-blau {
-  stroke: rgb(47 98 191 / 0.3);
+  stroke: var(--dunkel-blau);
   stroke-width: 7;
 }
 .fm-punkt {
-  fill: rgb(255 255 255 / 0.14);
+  fill: rgb(240 230 212 / 0.1);
   stroke: none;
 }
 .fuss-innen {
@@ -2580,7 +2591,7 @@ a.kt-spieler:hover .kt-nachname {
 .fuss-marke p span {
   margin-top: 0.3rem;
   font-size: 0.92rem;
-  color: rgb(255 255 255 / 0.72);
+  color: var(--creme-leise);
 }
 .fuss-marke p .fuss-seit {
   margin-top: 0.45rem;
@@ -2604,7 +2615,7 @@ a.kt-spieler:hover .kt-nachname {
 .fuss-nav a {
   display: inline-block;
   padding-block: 0.7rem;
-  color: #fff;
+  color: var(--creme);
   font-weight: 600;
   text-decoration: none;
   background: linear-gradient(var(--braun), var(--braun)) 0 100% / 0 2px no-repeat;
@@ -2626,15 +2637,15 @@ a.kt-spieler:hover .kt-nachname {
 .abo-text {
   margin: 0.5rem 0 1.1rem;
   font-size: 0.9rem;
-  color: rgb(255 255 255 / 0.72);
+  color: var(--creme-leise);
 }
 .abo-hinweis {
   margin-top: 0.9rem;
   font-size: 0.85rem;
-  color: rgb(255 255 255 / 0.72);
+  color: var(--creme-leise);
 }
 .abo-hinweis a {
-  color: #fff;
+  color: var(--creme);
 }
 .fuss .knopf:focus-visible,
 .fuss a:focus-visible {
@@ -2649,14 +2660,14 @@ a.kt-spieler:hover .kt-nachname {
   gap: 0 2rem;
   padding-block: 0.6rem 1.6rem;
   font-size: 0.8rem;
-  color: rgb(255 255 255 / 0.6);
+  color: rgb(240 230 212 / 0.6);
   background: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.12)) 50% 0 /
     calc(100% - 2 * clamp(16px, 4vw, 40px)) 1px no-repeat;
 }
 .fuss-unten a {
   display: inline-block;
   padding-block: 0.75rem;
-  color: #fff;
+  color: var(--creme);
   font-weight: 600;
   text-decoration: none;
 }
