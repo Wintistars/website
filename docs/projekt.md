@@ -112,8 +112,8 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
    - [ ] Neues Passwort setzen, im Club-Passwortmanager ablegen (siehe README)
    - [x] Absendername auf «EHC Wintistars» geändert (2026-11-03)
    - [ ] POP3/IMAP aktivieren für alle, die das Postfach lesen
-   - [x] Kontakt-E-Mail in Studio → «Club – Allgemein» auf `ehcwintistars@gmx.ch` gesetzt (2026-11-03)
-     (`info@wintistars.ch` hat noch keine MX-Einträge, Mail dorthin kommt nicht an)
+   - [x] Kontakt-E-Mail in Studio → «Club – Allgemein» auf `ehcwintistars@gmx.ch` gesetzt (2026-11-03);
+     seit 2026-11-30 `info@wintistars.ch` (siehe unten)
    - [x] Zone `wintistars.ch` in Cloudflare angelegt (2026-11-03, Free, Status «pending»). Wix-Einträge übernommen
      (3 × A `185.230.63.x`, CNAME `www` → `cdn3.wixdns.net`, `m` → `www86.wixdns.net`), alle «DNS only», damit die
      alte Wix-Website unverändert weiterläuft
@@ -127,8 +127,8 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
      (das neue Dashboard zeigt für die Domain nur einen Fehler)
    - [x] Email Routing: «Add missing records» ausgeführt (2026-11-30) – MX `route1–3.mx.cloudflare.net`, SPF und DKIM
      `cf2024-1._domainkey` sind gesetzt
-   - [ ] Test-Mail an `info@wintistars.ch` schicken (von einer fremden Adresse), dann Kontakt-E-Mail in
-     «Club – Allgemein» auf `info@wintistars.ch` umstellen
+   - [x] `info@wintistars.ch` getestet (2026-11-30): Test-Mail von einer fremden Adresse kommt im GMX-Posteingang an.
+     Kontakt-E-Mail in «Club – Allgemein» auf `info@wintistars.ch` umgestellt
    - [ ] Swizzonic: Zwei-Faktor-Anmeldung aktivieren und Kontoinhaber klären (heute Marco Wick privat)
    - [ ] Logins von Sanity, Cloudflare (heute `register@ruosch.me`), GitHub auf `ehcwintistars@gmx.ch` umstellen –
      erst wenn das GMX-Konto abgesichert ist (sonst kann der bisherige Inhaber via Passwort-Reset alles übernehmen).
