@@ -63,7 +63,7 @@ GitHub-Secrets: `SANITY_AUTH_TOKEN` (Studio-Deploy), `CLOUDFLARE_DEPLOY_HOOK` (t
 - Editoren haben **keinen GitHub-Zugang**: Inhalte gehören nach Sanity, nicht ins Repo.
   Keine Bilder/Texte hart codieren, die sich ändern können. Studio-Texte für Nicht-Techniker formulieren.
 - Logo nur als originalgetreue Vektordatei verwenden, nie aus Fotos nachbauen (`public/logo.svg`, Original in `docs/logo/`).
-  Farben = Tokens auf `.d` in `src/styles/site.css` (Navy sowie die Logofarben Braun/Sand/Crème; Rot nur für Eisfeld-Markierung, roten Marker und Fehler).
+  Farben = Tokens auf `.d` in `src/styles/site.css` (Schwarz wie die Trikots – kein Blau – sowie die Logofarben Braun/Sand/Crème; Hauptknopf auf hellem Grund schwarz, Braun nur auf dunklen Flächen; Rot nur für Eisfeld-Markierung, roten Marker und Fehler).
 - Änderungen immer per Branch + Pull Request auf `main` (Branch-Protection ist noch nicht aktiv). Yves merged selbst.
 - UI-Texte auf Deutsch (de-CH, «ss» statt «ß»).
 - Aufbau, Systeme, Konten (welches Login besitzt was), Tokens/Hooks: einzige Quelle ist `README.md` → «Systeme und Konten».

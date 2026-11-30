@@ -89,7 +89,8 @@ const fakten = verein?.fakten ?? [];
   </section>
 
   <!-- NEWS (immer da: Ziel des Menüpunkts) -->
-  <section class="sektion wrap" id="news" aria-labelledby="news-titel">
+  <section class="sektion band-creme" id="news" aria-labelledby="news-titel">
+    <div class="wrap">
     <SektionKopf kicker="Aktuell" titel="News" id="news-titel" mehr={news.length > 0 ? { href: '/news/', label: 'Alle News' } : undefined} />
     {
       news.length > 0 ? (
@@ -102,13 +103,15 @@ const fakten = verein?.fakten ?? [];
         <p class="blatt leer-blatt">Noch keine News. Schau bald wieder vorbei.</p>
       )
     }
+    </div>
   </section>
 
   <!-- TEAM: Kadertafel, im Hintergrund die Eismaschine -->
   <TeamBand spieler={spieler} teamfoto={team?.teamfoto} trainer={team?.trainer} beschreibung={team?.beschreibung} />
 
   <!-- ÜBER UNS & ERFOLGE -->
-  <section class="sektion wrap" id="club" aria-labelledby="club-titel">
+  <section class="sektion band-creme" id="club" aria-labelledby="club-titel">
+    <div class="wrap">
     <SektionKopf kicker="Club" titel="Über uns" id="club-titel" />
     <div class="club-grid">
       <div class="ueber rv" data-rv>
@@ -125,6 +128,7 @@ const fakten = verein?.fakten ?? [];
         </div>
       </div>
       <Erfolge erfolge={team?.erfolge ?? []} verzoegerung={120} />
+    </div>
     </div>
   </section>
 

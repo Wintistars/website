@@ -1,7 +1,7 @@
 ---
 // Galerie als ruhige Reihe solider Karten mit Lightbox. Auf der Startseite höchstens 4 Bilder in einer Reihe,
 // auf /galerie/ als Raster mit allen Bildern eines Albums.
-// Erwartet die Design-Tokens (--navy, --f-titel, --ease …) vom umgebenden `.d`.
+// Erwartet die Design-Tokens (--schwarz, --f-titel, --ease …) vom umgebenden `.d`.
 // Reveal über `data-rv`: das Script im BaseLayout beobachtet es und setzt `.is-in`.
 export interface Foto {
   /** Bildlegende bzw. Alternativtext */
@@ -198,12 +198,12 @@ const n = fotos.length;
     flex-direction: column;
     overflow: hidden;
     background: var(--papier, #fff);
-    border: 1px solid rgb(28 34 50 / 0.1);
+    border: 1px solid rgb(23 24 27 / 0.1);
     border-top: 3px solid var(--braun, #8e511c);
     border-radius: 14px;
     box-shadow:
-      0 1px 2px rgb(28 34 50 / 0.05),
-      0 14px 30px -20px rgb(28 34 50 / 0.35);
+      0 1px 2px rgb(23 24 27 / 0.05),
+      0 14px 30px -20px rgb(23 24 27 / 0.35);
     transition:
       translate 0.35s var(--ease),
       box-shadow 0.35s var(--ease);
@@ -211,8 +211,8 @@ const n = fotos.length;
   .g-karte:has(.g-knopf:hover) {
     translate: 0 -3px;
     box-shadow:
-      0 1px 2px rgb(28 34 50 / 0.06),
-      0 26px 44px -24px rgb(28 34 50 / 0.45);
+      0 1px 2px rgb(23 24 27 / 0.06),
+      0 26px 44px -24px rgb(23 24 27 / 0.45);
   }
   .g-knopf {
     position: relative;
@@ -254,10 +254,10 @@ const n = fotos.length;
     place-items: center;
     width: 32px;
     height: 32px;
-    border: 1px solid rgb(28 34 50 / 0.12);
+    border: 1px solid rgb(23 24 27 / 0.12);
     border-radius: 8px;
     background: rgb(255 255 255 / 0.92);
-    color: var(--navy, #1c2232);
+    color: var(--schwarz, #17181b);
     opacity: 0;
     transition: opacity 0.25s;
   }
@@ -267,11 +267,11 @@ const n = fotos.length;
   }
   .g-legende {
     padding: 0.75rem 1rem 0.85rem;
-    border-top: 1px solid var(--linie, rgb(28 34 50 / 0.13));
+    border-top: 1px solid var(--linie, rgb(23 24 27 / 0.13));
     font: 750 1.2rem/1.05 var(--f-titel);
     text-transform: uppercase;
     letter-spacing: 0.01em;
-    color: var(--navy, #1c2232);
+    color: var(--schwarz, #17181b);
     text-wrap: balance;
   }
 
@@ -362,15 +362,15 @@ const n = fotos.length;
     justify-content: space-between;
     width: 100%;
     padding: 0.75rem 1rem 0.85rem;
-    border-top: 1px solid var(--linie, rgb(28 34 50 / 0.13));
-    color: var(--navy, #1c2232);
+    border-top: 1px solid var(--linie, rgb(23 24 27 / 0.13));
+    color: var(--schwarz, #17181b);
     font: 750 1.35rem/1.05 var(--f-titel);
     text-transform: uppercase;
   }
   .lb-zaehler {
     flex: none;
     font: 600 0.8rem/1 var(--f-text);
-    color: var(--ink-3, #6b7285);
+    color: var(--ink-3, #6e7077);
     font-variant-numeric: tabular-nums;
   }
   .lb-knopf {
