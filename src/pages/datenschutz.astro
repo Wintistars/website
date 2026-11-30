@@ -1,0 +1,86 @@
+---
+// Datenschutzerklärung. Bewusst im Repo statt in Sanity: Der Text beschreibt, was der Code technisch tut
+// (Hosting, Kontaktformular, Bild-CDN) – bei Änderungen an diesen Diensten hier im selben PR nachführen.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SektionKopf from '../components/SektionKopf.astro';
+import EmailLink from '../components/EmailLink.astro';
+import { getVerein } from '../lib/sanity';
+import { VEREIN } from '../lib/verein';
+
+const verein = await getVerein();
+const STAND = 'Dezember 2026';
+---
+
+<BaseLayout title="Datenschutz" description={`Welche Daten die Website des ${VEREIN} bearbeitet – und welche nicht.`}>
+  <article class="seite wrap">
+    <SektionKopf kicker={VEREIN} titel="Datenschutz" id="seite-titel" ebene={1}>
+      <p class="seite-lead">
+        Kurz gesagt: Diese Website setzt keine Cookies, misst keine Besuche und zeigt keine Werbung. Personendaten
+        bearbeiten wir nur, wenn du uns schreibst.
+      </p>
+    </SektionKopf>
+    <div class="prose">
+      <h2>Wer ist verantwortlich?</h2>
+      <p>
+        Verantwortlich für diese Website ist der {VEREIN}, ein Plauscheishockeyclub aus Winterthur. Fragen zum
+        Datenschutz beantworten wir über das <a href="/#kontakt">Kontaktformular</a>{
+          verein?.kontaktEmail && (
+            <>
+              {' '}oder per <EmailLink email={verein.kontaktEmail} text="E-Mail" />
+            </>
+          )
+        }.
+      </p>
+
+      <h2>Besuch der Website</h2>
+      <p>
+        Die Website liegt bei Cloudflare (Cloudflare, Inc., USA). Beim Aufruf einer Seite erhält Cloudflare technisch
+        nötige Angaben wie deine IP-Adresse, den Zeitpunkt, die aufgerufene Adresse und Angaben zu deinem Browser. Sie
+        dienen der Auslieferung und dem Schutz vor Angriffen. Wir selbst werten diese Angaben nicht aus.
+      </p>
+      <p>
+        Fotos werden über das Bild-Netzwerk unseres Redaktionssystems Sanity geladen (cdn.sanity.io). Dabei erhält auch
+        Sanity deine IP-Adresse. Schriften und alle übrigen Dateien kommen direkt von dieser Website.
+      </p>
+
+      <h2>Kontaktformular und E-Mail</h2>
+      <p>
+        Wenn du das Kontaktformular ausfüllst, bearbeiten wir deinen Namen, deine E-Mail-Adresse, den Betreff und deine
+        Nachricht. Die Nachricht wird über den Versanddienst Resend (Resend, Inc., USA) als E-Mail an das Postfach des
+        Clubs bei GMX (1&amp;1 Mail &amp; Media GmbH, Deutschland) geschickt. Auf der Website selbst wird sie nicht
+        gespeichert.
+      </p>
+      <p>
+        E-Mails an unsere Club-Adresse werden über Cloudflare an dasselbe Postfach weitergeleitet. Wir verwenden deine
+        Angaben nur, um dir zu antworten, und geben sie nicht an Dritte weiter. Nachrichten löschen wir, sobald wir sie
+        nicht mehr brauchen.
+      </p>
+
+      <h2>Kalender-Abo</h2>
+      <p>
+        Abonnierst du unseren Spielplan, ruft deine Kalender-App die Datei regelmässig von dieser Website ab – wie bei
+        einem normalen Seitenaufruf. Der Link «Google Kalender» führt zu Google; dort gelten die Bestimmungen von Google.
+      </p>
+
+      <h2>Spieler und Fotos</h2>
+      <p>
+        Wir zeigen Namen, Rückennummern, Positionen und Fotos unserer Spieler sowie Bilder von Spielen und Anlässen.
+        Möchtest du nicht mehr erscheinen oder soll ein Foto entfernt werden, melde dich bei uns – wir passen den
+        Eintrag an.
+      </p>
+
+      <h2>Bearbeitung im Ausland</h2>
+      <p>
+        Die genannten Dienste können Daten auch ausserhalb der Schweiz bearbeiten, namentlich in der EU und in den USA.
+      </p>
+
+      <h2>Deine Rechte</h2>
+      <p>
+        Du kannst von uns Auskunft darüber verlangen, welche Daten wir über dich bearbeiten, und sie berichtigen oder
+        löschen lassen. Schreib uns dazu über die Angaben oben.
+      </p>
+
+      <p><small>Stand: {STAND}</small></p>
+    </div>
+  </article>
+</BaseLayout>
