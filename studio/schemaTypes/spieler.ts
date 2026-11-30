@@ -26,9 +26,10 @@ export const spieler = defineType({
       name: 'funktion',
       title: 'Funktion im Team',
       type: 'string',
-      description: 'Zum Beispiel Captain, Assistant Captain, Betreuer oder Kassier. Leer lassen, wenn keine.',
+      description:
+        'Zum Beispiel Captain, Assistant Captain, Betreuer oder Kassier. Leer lassen, wenn keine. ' +
+        'Für das Abzeichen C/A auf der Website genau «Captain» bzw. «Assistant Captain» schreiben.',
     }),
-    defineField({ name: 'jahrgang', title: 'Jahrgang', type: 'number', validation: (rule) => rule.integer().min(1940).max(2030) }),
     bildField('portrait', 'Porträt'),
   ],
   orderings: [{ title: 'Name', name: 'nameAsc', by: [{ field: 'name', direction: 'asc' }] }],

@@ -45,7 +45,9 @@ export const team = defineType({
       name: 'spieler',
       title: 'Kader',
       type: 'array',
-      description: 'Spieler in Anzeigereihenfolge. Neue Spieler zuerst unter Team → Spieler erfassen.',
+      description:
+        'Nur Spieler in dieser Liste erscheinen auf der Website. Neue Spieler zuerst unter Team → Spieler erfassen ' +
+        'und veröffentlichen, dann hier hinzufügen. Die Website sortiert selbst nach Position und Rückennummer.',
       of: [defineArrayMember({ type: 'reference', to: [{ type: 'spieler' }] })],
       validation: (rule) => rule.unique(),
     }),

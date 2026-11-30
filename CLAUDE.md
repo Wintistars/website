@@ -54,7 +54,12 @@ GitHub-Secrets: `SANITY_AUTH_TOKEN` (Studio-Deploy), `CLOUDFLARE_DEPLOY_HOOK` (t
   `_id` = Typname: geöffnet über `studio/structure.ts`, abgesichert in `studio/sanity.config.ts` (`SINGLETONS`:
   keine Vorlage zum Neu-Erstellen, kein Löschen/Duplizieren). Abfragen per `*[_id == "team"][0]`; fehlt das Dokument,
   muss die Website trotzdem bauen.
-  «Über uns» auf der Startseite = Inhalt der Seite `home`, Hero-Text = deren Einleitung.
+  «Über uns» auf der Startseite = Inhalt der Seite `home`, Hero-Text = deren Einleitung. Die Startseite hat die feste
+  ID `seite-home` (`HOME_ID` in `studio/schemaTypes/seite.ts`): im Studio nicht lösch-/duplizierbar, Adresse gesperrt.
+- Adressen (`slugField` in `fields.ts`): nur Kleinbuchstaben, Zahlen, Bindestriche. Bei `seite` sind die Adressen der
+  festen Routen und Weiterleitungen gesperrt (`RESERVIERT` in `seite.ts`) → bei neuen Routen unter `src/pages/` oder in
+  `public/_redirects` dort nachführen.
+- Das Dataset ist öffentlich abfragbar: keine Personendaten erfassen, die die Website nicht zeigt (deshalb kein Jahrgang).
 - Team → Spieler ist ein Referenz-Array (`team.spieler`, Reihenfolge = Kader-Reihenfolge). Spieler gehören implizit zum Team.
 - Änderung am Content-Modell immer synchron in Schema, GROQ, Typen und Komponenten → Subagent `sanity-schema`.
 
@@ -76,6 +81,8 @@ GitHub-Secrets: `SANITY_AUTH_TOKEN` (Studio-Deploy), `CLOUDFLARE_DEPLOY_HOOK` (t
 - Studio: `.github/workflows/studio-deploy.yml` deployt bei Änderungen unter `studio/`. Der Studio-Build liest die
   Root-`tsconfig.json` (erweitert `astro/tsconfigs/strict`) → in CI immer auch `npm ci` im Root.
 - Nach Änderungen am Content-Modell prüfen, ob bestehende Dokumente in Sanity migriert werden müssen.
+- Sicherung: `.github/workflows/sanity-backup.yml` (sonntags, `scripts/sanity-backup.mjs`, Artefakt 90 Tage);
+  Wiederherstellen siehe README → «Sicherung der Inhalte».
 
 ## Hinweise für Agents
 

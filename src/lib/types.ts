@@ -33,7 +33,6 @@ export interface Spieler {
   position?: SpielerPosition;
   /** Funktion im Team, z. B. «Captain» oder «Betreuer». */
   funktion?: string;
-  jahrgang?: number;
   portrait?: SanityImage;
 }
 
