@@ -105,6 +105,9 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
      `KONTAKT_VON` = `Website EHC Wintistars <website@wintistars.ch>` gesetzt. Testnachricht landet im GMX-Posteingang
      statt im Spam. DNS-Einträge dazu in Cloudflare: TXT `resend._domainkey`, CNAME `send` und `rsend` (DNS only),
      TXT `_dmarc` (`v=DMARC1; p=none;`). Ausweichlösung, falls Resend ausfällt: Web3Forms.
+   - [x] Datenschutzseite `/datenschutz/` (2026-11-30), Link im Fuss unter «Verein». Text liegt im Repo
+     (`src/pages/datenschutz.astro`), weil er Hosting, Kontaktformular und Bild-CDN beschreibt. Die alten Wix-Adressen
+     (`/ueber-uns`, `/untitled`, `/intern-…`) werden bewusst **nicht** weitergeleitet (Entscheid Yves).
 12. [ ] E-Mail (Entscheid 2026-11-03: GMX `ehcwintistars@gmx.ch`)
    - Stand 2026-11-03 (geprüft im Postfach): 103 Mails mit Ordnern, Wix-Kontaktformular liefert hierhin; Kontoinhaber und
      Absendername Michael Holzer, Wiederherstellung nur über seine private Hotmail-Adresse, keine Mobilnummer,
