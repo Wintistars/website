@@ -5,7 +5,7 @@ import { bildField, richTextField, slugField } from './fields';
 export const HOME_ID = 'seite-home';
 
 // Adressen, die die Website selbst belegt: feste Routen (src/pages/) und Weiterleitungen (public/_redirects).
-const RESERVIERT = ['news', 'spielplan', 'galerie', 'team', 'club', 'kontakt', 'spieler', 'api', '404'];
+const RESERVIERT = ['news', 'spielplan', 'galerie', 'team', 'club', 'kontakt', 'spieler', 'api', '404', 'datenschutz'];
 
 export const seite = defineType({
   name: 'seite',

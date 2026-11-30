@@ -40,6 +40,7 @@ GitHub-Secrets: `SANITY_AUTH_TOKEN` (Studio-Deploy), `CLOUDFLARE_DEPLOY_HOOK` (t
 - `src/components/richtext/` – Portable Text (Rich Text) inkl. Bildern
 - `functions/api/kontakt.ts` – Cloudflare Pages Function für das Kontaktformular (Versand über Resend)
 - `src/pages/` – Routen: `/`, `/news/`, `/news/[slug]`, `/spielplan`, `/spielplan.ics`, `/galerie`,
+  `/datenschutz` (Text im Repo: beschreibt Hosting, Kontaktformular, Bild-CDN – bei Änderungen an Diensten nachführen),
   `/[...slug]` (weitere Seiten vom Typ `seite`)
 - Navigation (`src/lib/navigation.ts`): Menüpunkte springen zu Abschnitten der Startseite (`#news`, `#team`, `#spiele`,
   `#club`, `#kontakt`), dort hebt das Menü den aktuellen Abschnitt hervor. Eigene Unterseiten nur, wo sie mehr zeigen
