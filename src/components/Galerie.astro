@@ -220,7 +220,7 @@ const n = fotos.length;
     width: 100%;
     padding: 0;
     border: 0;
-    background: #eef0ee;
+    background: var(--flaeche, #eef0ee);
     cursor: zoom-in;
     aspect-ratio: 4 / 3;
     overflow: hidden;
@@ -330,7 +330,7 @@ const n = fotos.length;
     place-items: center;
   }
   .lb::backdrop {
-    background: rgb(20 25 38 / 0.94);
+    background: rgb(23 24 27 / 0.94);
   }
   :global(html:has(.lb[open])) {
     overflow: hidden;
