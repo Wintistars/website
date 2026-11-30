@@ -1878,6 +1878,37 @@ a.karte-link:hover {
   background: var(--mf);
   font-size: 0.75rem;
 }
+/* Abzeichen «C» / «A» wie auf dem Trikot: oben rechts am Magneten, gleich auch in der Legende */
+.kt-abz {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--rot);
+  color: #fff;
+  font: 800 0.8rem/1 var(--f-titel);
+  box-shadow:
+    0 0 0 2px var(--navy),
+    0 2px 4px rgb(0 0 0 / 0.4);
+}
+.kt-magnet .kt-abz {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+}
+.kt-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: 0.78rem;
+  color: rgb(240 230 212 / 0.7);
+}
+.kt-legende > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
 .kt-name {
   display: flex;
   flex-direction: column;

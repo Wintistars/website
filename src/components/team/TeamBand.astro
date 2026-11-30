@@ -132,10 +132,12 @@ const farbe = (s: KaderSpieler) => (s.position === 'torhueter' ? 'g' : s.positio
                         <span class:list={['kt-magnet', `kt-${farbe(s)}`, { 'kt-bild': !!s.bild }]} aria-hidden="true">
                           {s.bild && <img src={s.bild} alt="" loading="lazy" decoding="async" width="600" height="800" />}
                           <span class="kt-nr">{s.nummer > 0 ? s.nummer : '–'}</span>
+                          {s.abzeichen && <span class="kt-abz">{s.abzeichen}</span>}
                         </span>
                         <span class="kt-name">
                           <span class="sr">{s.nummer > 0 ? `Nummer ${s.nummer}, ` : ''}</span>
                           <span class="kt-vorname">{s.vorname}</span> <span class="kt-nachname">{s.name}</span>
+                          {s.abzeichen && <span class="sr">, {s.funktion}</span>}
                         </span>
                       </button>
                     </li>
@@ -144,6 +146,12 @@ const farbe = (s: KaderSpieler) => (s.position === 'torhueter' ? 'g' : s.positio
               </ul>
             </section>
           ))}
+          {kader.some((s) => s.abzeichen) && (
+            <p class="kt-legende">
+              {kader.some((s) => s.abzeichen === 'C') && <span><span class="kt-abz" aria-hidden="true">C</span> Captain</span>}
+              {kader.some((s) => s.abzeichen === 'A') && <span><span class="kt-abz" aria-hidden="true">A</span> Assistant Captain</span>}
+            </p>
+          )}
         </div>
       )
     }

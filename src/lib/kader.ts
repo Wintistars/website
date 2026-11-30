@@ -10,6 +10,8 @@ export interface KaderSpieler {
   nummer: number;
   position?: SpielerPosition;
   funktion?: string;
+  /** «C» für den Captain, «A» für Assistant Captains: Abzeichen auf dem Magneten wie auf dem Trikot */
+  abzeichen?: 'C' | 'A';
   /** Porträt-URL, sonst Platzhalter (Silhouette/Nummer) */
   bild?: string;
 }
@@ -25,6 +27,13 @@ const GRUPPEN_TITEL: Record<Gruppe, string> = {
   weitere: 'Weitere',
 };
 
+/** Die Funktion ist im Studio freier Text: «Captain» → C, «Assistant Captain», «Assistent», «Ass. Capt.» → A. */
+export function abzeichen(funktion: string | undefined): 'C' | 'A' | undefined {
+  const f = funktion?.trim().toLowerCase() ?? '';
+  if (/^ass|assist/.test(f)) return 'A';
+  return /^(captain|kapitän|capitaine)$/.test(f) ? 'C' : undefined;
+}
+
 /** «Roman Küng-Reinhard» → Vorname «Roman», Name «Küng-Reinhard» */
 export function zuKaderSpieler(s: Spieler): KaderSpieler {
   const [vorname, ...rest] = s.name.trim().split(/\s+/);
@@ -34,6 +43,7 @@ export function zuKaderSpieler(s: Spieler): KaderSpieler {
     nummer: s.nummer ?? 0,
     position: s.position,
     funktion: s.funktion,
+    abzeichen: abzeichen(s.funktion),
     bild: s.portrait?.asset ? imageUrl(s.portrait, 600, 800) : undefined,
   };
 }
