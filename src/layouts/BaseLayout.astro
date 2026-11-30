@@ -27,6 +27,8 @@ const { title, description = `${VEREIN} – Plauscheishockey aus Winterthur, sei
 const fullTitle = title ? `${title} | ${VEREIN}` : VEREIN;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pfad = Astro.url.pathname;
+// Kalender-Abo: Das Skript unten ersetzt den Host durch den aktuellen (pages.dev, Vorschau, eigene Domain).
+const googleAbo = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(`webcal://${Astro.site?.host}/spielplan.ics`)}`;
 
 const [naechstes, verein] = await Promise.all([getNaechstesSpiel(), getVerein()]);
 const kurzDatum = (d: Date) => d.toLocaleDateString('de-CH', { timeZone: ZEITZONE, day: '2-digit', month: '2-digit' });
@@ -178,6 +180,9 @@ const spielLink = naechstes ? zu('spiele') : '/spielplan/';
               </svg>
               Kalender abonnieren
             </a>
+            <p class="abo-hinweis">
+              Google Kalender? <a href={googleAbo} rel="noopener" data-abo-google>Hier hinzufügen</a>.
+            </p>
           </div>
         </div>
         <div class="wrap fuss-unten">
@@ -191,6 +196,15 @@ const spielLink = naechstes ? zu('spiele') : '/spielplan/';
 </html>
 
 <script>
+  // ---------- Kalender-Abo ----------
+  // webcal:// lässt Kalender-Apps den Spielplan abonnieren (statt die Datei einmalig zu importieren).
+  // Ohne JavaScript bleibt der normale Link auf /spielplan.ics.
+  const abo = `webcal://${location.host}/spielplan.ics`;
+  document.querySelectorAll<HTMLAnchorElement>('a[href="/spielplan.ics"]').forEach((a) => (a.href = abo));
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-abo-google]')
+    .forEach((a) => (a.href = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(abo)}`));
+
   // ---------- Mobiles Menü ----------
   const kopf = document.querySelector<HTMLElement>('[data-kopf]');
   const knopf = document.querySelector<HTMLButtonElement>('[data-menu-knopf]');
