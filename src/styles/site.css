@@ -2238,6 +2238,12 @@ a.kt-spieler:hover .kt-nachname {
 .team-band:has(~ .band-creme) {
   margin-bottom: 0;
 }
+/* Crème-Band direkt unter dem Team-Band: Beim Sprung (#club) beginnt es ganz oben im Fenster, damit hinter dem
+   durchscheinenden Kopf Crème liegt und nicht das Ende der schwarzen Fläche. Dafür oben genug Luft für den Kopf. */
+.team-band ~ .band-creme[id] {
+  scroll-margin-top: 0;
+  padding-top: max(clamp(2.5rem, 5vw, 4.5rem), calc(var(--kopf-schmal) + 1.75rem));
+}
 .club-grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
