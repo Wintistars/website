@@ -140,9 +140,14 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
      erst wenn das GMX-Konto abgesichert ist (sonst kann der bisherige Inhaber via Passwort-Reset alles übernehmen).
      Wo möglich zuerst als zweites Admin-Konto einladen statt Login-Adresse ändern
 13. [ ] Go-live und Wix-Ausstieg
-   - [ ] Domain zu Schweizer Registrar transferieren, Website auf Cloudflare Pages umhängen (DNS ist dann schon bei
-     Cloudflare, siehe Punkt 12)
-   - [ ] Wix kündigen
+   - [x] Website auf Cloudflare Pages umgehängt (2026-11-30): Custom domains `www.wintistars.ch` und `wintistars.ch`
+     im Pages-Projekt `wintistars`. Cloudflare hat dabei die Wix-Einträge ersetzt (3 × A und CNAME `www` →
+     CNAME auf `wintistars.pages.dev`, proxied). Redirect Rule «Root zu WWW» in der Zone: `http*://wintistars.ch/*` →
+     `https://www.wintistars.ch/${2}` (301, Query bleibt erhalten). CNAME `m` (Wix mobil) gelöscht.
+     E-Mail- und Resend-Einträge unverändert. Geprüft: Seiten, Weiterleitung, Zertifikat, Kalender, Formular-Endpunkt.
+     Alte Einträge und Rückweg: [dns-vor-golive.md](dns-vor-golive.md)
+   - Ein Registrar-Transfer ist nicht nötig: Die Domain liegt bei Swizzonic (Schweiz), nicht bei Wix.
+   - [ ] Wix kündigen (frühestens Mitte Dezember 2026; bis dahin als Rückweg laufen lassen, Auto-Verlängerung prüfen)
 
 ## Offene Punkte
 
