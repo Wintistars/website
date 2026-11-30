@@ -43,14 +43,16 @@ section[id] {
 
 /* ================= Tokens ================= */
 .d {
+  /* Braun, Sand und Crème sind die Farben des Logos (public/logo.svg). Rot ist kein Clubton mehr:
+     nur Eisfeld-Markierung, roter Marker (Schuss, Gegner) und Fehlerzustände. */
   --tafel: #f7f8f6;
   --navy: #1c2232;
   --navy-2: #2b3348;
-  --orange: #b9612a;
-  --orange-text: #9c4f1f;
-  --sand: #d9c29c;
-  --creme: #f6f1e7;
-  --rot: #d42e27;
+  --braun: #8e511c;
+  --braun-text: #8e511c;
+  --sand: #caad7c;
+  --creme: #f0e6d4;
+  --rot: #b83a2b;
   --blau: #2f62bf;
   --ink: #1c2232;
   --ink-2: #4b5266;
@@ -61,14 +63,14 @@ section[id] {
   --f-text: 'Instrument Sans Variable', system-ui, sans-serif;
   --f-marker: 'Permanent Marker', 'Comic Sans MS', cursive;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
-  /* Trikot-Saum (Bauchstreifen): Orange, Crème, Sand breit, Crème, Orange – nur als Oberkante des Footers */
+  /* Trikot-Saum (Bauchstreifen): Braun, Crème, Sand breit, Crème, Braun – nur als Oberkante des Footers */
   --saum: linear-gradient(
     180deg,
-    var(--orange) 0 20%,
+    var(--braun) 0 20%,
     var(--creme) 20% 34%,
     var(--sand) 34% 66%,
     var(--creme) 66% 80%,
-    var(--orange) 80% 100%
+    var(--braun) 80% 100%
   );
   --sh-blatt: 0 1px 1px rgb(28 34 50 / 0.06), 0 2px 4px rgb(28 34 50 / 0.05), 0 18px 34px -18px rgb(28 34 50 / 0.35);
 
@@ -129,7 +131,7 @@ section[id] {
   top: 12px;
 }
 .d :where(a, button):focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--braun);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -154,7 +156,7 @@ section[id] {
   font: 650 0.75rem/1.2 var(--f-text);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 .h2 {
   font: 800 clamp(2.9rem, 6.2vw, 5.4rem) / 0.86 var(--f-titel);
@@ -217,8 +219,8 @@ section[id] {
   transform: translateY(-1px);
 }
 .knopf-orange {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--braun);
+  border-color: var(--braun);
   color: #fff;
 }
 .knopf-orange:hover {
@@ -241,7 +243,7 @@ section[id] {
   font-weight: 650;
   text-decoration: none;
   padding: 0.7rem 0 0.4rem;
-  border-bottom: 2px solid var(--orange);
+  border-bottom: 2px solid var(--braun);
   transition: color 0.2s;
 }
 .mehr span {
@@ -249,7 +251,7 @@ section[id] {
   transition: transform 0.2s var(--ease);
 }
 .mehr:hover {
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 .mehr:hover span {
   transform: translateX(4px);
@@ -257,13 +259,13 @@ section[id] {
 
 /* ================= Pins (Magnete auf Blättern) ================= */
 /* Karten-System: alle soliden Karten gleich – 14 px Radius, feiner Rahmen, ruhiger Schatten und
-   eine 3 px rostorange Oberkante (Matchplan, News, Teamfoto, Kadertafel, Erfolge, Galerie, Kalender-Abo).
+   eine 3 px braune Oberkante (Matchplan, News, Teamfoto, Kadertafel, Erfolge, Galerie, Kalender-Abo).
    Der mehrfarbige Trikot-Saum kommt nur einmal vor: als Oberkante des Footers. */
 .blatt,
 .karte-link,
 .foto,
 .fuss-abo {
-  border-top: 3px solid var(--orange) !important;
+  border-top: 3px solid var(--braun) !important;
 }
 .blatt {
   position: relative;
@@ -382,7 +384,7 @@ section[id] {
 }
 .strich path {
   fill: none;
-  stroke: var(--orange);
+  stroke: var(--braun);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-dasharray: 1 2;
@@ -537,7 +539,7 @@ section[id] {
     min-width: 1.6rem;
     font: 600 0.8rem/1 var(--f-text);
     letter-spacing: 0.1em;
-    color: var(--orange-text);
+    color: var(--braun-text);
   }
   .d-js .strich {
     bottom: -6px;
@@ -563,7 +565,7 @@ section[id] {
     color: var(--navy);
     font-weight: 650;
     text-decoration: underline;
-    text-decoration-color: var(--orange);
+    text-decoration-color: var(--braun);
     text-underline-offset: 4px;
     text-decoration-thickness: 2px;
     padding-block: 0.3rem;
@@ -629,7 +631,7 @@ section[id] {
   font: 650 0.78rem/1.3 var(--f-text);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 .hk-text {
   margin-top: 1.4rem;
@@ -694,7 +696,7 @@ section[id] {
   stroke-width: 1.2;
 }
 .hf-rink .l-rot {
-  stroke: #d8433c;
+  stroke: var(--rot);
 }
 .hf-rink .l-blau {
   stroke: #2f62bf;
@@ -710,7 +712,7 @@ section[id] {
   fill: rgb(47 98 191 / 0.12);
 }
 .hf-punkte {
-  fill: #d8433c;
+  fill: var(--rot);
 }
 .hf-punkt-blau {
   fill: #2f62bf;
@@ -913,7 +915,7 @@ section[id] {
 }
 .s-pass .s-linie,
 .s-pass .s-spitze {
-  stroke: var(--orange);
+  stroke: var(--braun);
   stroke-width: 2.1;
 }
 .s-lauf .s-linie {
@@ -1287,7 +1289,7 @@ html:not(.d-js) .countdown {
   font-weight: 600;
   font-size: 0.92rem;
   text-decoration: underline;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--braun);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   display: inline-block;
@@ -1298,7 +1300,7 @@ html:not(.d-js) .countdown {
   font-weight: 600;
   font-size: 0.92rem;
   text-decoration: underline;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--braun);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -1420,7 +1422,7 @@ html:not(.d-js) .countdown {
   color: var(--rot);
 }
 .haken.a-unentschieden {
-  color: var(--orange);
+  color: var(--braun);
 }
 .haken .mk {
   stroke-width: 3.5;
@@ -1513,7 +1515,7 @@ a.karte-link:hover {
   color: var(--rot);
 }
 .mk-orange {
-  color: var(--orange);
+  color: var(--braun);
   stroke-width: 3.5;
 }
 .sk-sp-schatten {
@@ -1536,8 +1538,8 @@ a.karte-link:hover {
 }
 .sk-pass .mk,
 .sk-pass .sk-spitze {
-  color: var(--orange);
-  stroke: var(--orange);
+  color: var(--braun);
+  stroke: var(--braun);
 }
 .sk-schuss .mk,
 .sk-schuss .sk-spitze {
@@ -1582,10 +1584,10 @@ a.karte-link:hover {
   right: 10px;
   bottom: 10px;
   padding: 0.28rem 0.55rem;
-  border: 1.5px solid var(--orange);
+  border: 1.5px solid var(--braun);
   border-radius: 4px;
   background: rgb(255 255 255 / 0.9);
-  color: var(--orange-text);
+  color: var(--braun-text);
   font: 650 0.68rem/1 var(--f-text);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1651,7 +1653,7 @@ a.karte-link:hover {
 .weiter {
   margin-top: 0.2rem;
   font-weight: 650;
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 
 /* ================= Das Team: randlose Navy-Fläche ================= */
@@ -1671,7 +1673,7 @@ a.karte-link:hover {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: rgb(246 241 231 / 0.07);
+  stroke: rgb(240 230 212 / 0.07);
   stroke-width: 2;
   pointer-events: none;
 }
@@ -1691,7 +1693,7 @@ a.karte-link:hover {
   stroke: rgb(216 67 60 / 0.1);
 }
 .tb-punkt {
-  fill: rgb(246 241 231 / 0.1);
+  fill: rgb(240 230 212 / 0.1);
   stroke: none;
 }
 .team-band .kicker {
@@ -1754,7 +1756,7 @@ a.karte-link:hover {
 .tb-foto figcaption {
   padding-top: 0.6rem;
   font-size: 0.8rem;
-  color: rgb(246 241 231 / 0.65);
+  color: rgb(240 230 212 / 0.65);
 }
 .tb-platz {
   display: flex;
@@ -1765,9 +1767,9 @@ a.karte-link:hover {
   height: clamp(150px, 15vw, 200px);
   padding: 1rem;
   text-align: center;
-  color: rgb(246 241 231 / 0.75);
+  color: rgb(240 230 212 / 0.75);
   background: rgb(255 255 255 / 0.04);
-  border: 1px solid rgb(246 241 231 / 0.16);
+  border: 1px solid rgb(240 230 212 / 0.16);
   border-radius: 14px;
 }
 .tb-platz-titel {
@@ -1780,7 +1782,7 @@ a.karte-link:hover {
   font-size: 0.86rem;
 }
 .kt-leer {
-  color: rgb(246 241 231 / 0.8);
+  color: rgb(240 230 212 / 0.8);
 }
 .kt-leer .res-leer-titel {
   color: var(--creme);
@@ -1798,7 +1800,7 @@ a.karte-link:hover {
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding-bottom: 0.55rem;
-  border-bottom: 1px solid rgb(217 194 156 / 0.25);
+  border-bottom: 1px solid rgb(202 173 124 / 0.25);
   font: 650 0.72rem/1.2 var(--f-text);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1835,7 +1837,7 @@ a.karte-link:hover {
   color: var(--navy);
   background: linear-gradient(180deg, #fffdf8 0%, var(--mf) 100%);
   box-shadow:
-    inset 0 0 0 2px rgb(217 194 156 / 0.55),
+    inset 0 0 0 2px rgb(202 173 124 / 0.55),
     0 2px 3px rgb(0 0 0 / 0.35),
     0 10px 16px -8px rgb(0 0 0 / 0.6);
   transition:
@@ -1843,9 +1845,9 @@ a.karte-link:hover {
     box-shadow 0.25s var(--ease);
 }
 .kt-g {
-  --mf: var(--orange);
+  --mf: var(--braun);
   color: #fff;
-  background: linear-gradient(180deg, #cd7440 0%, var(--orange) 100%);
+  background: linear-gradient(180deg, #a8672f 0%, var(--braun) 100%);
   box-shadow:
     inset 0 0 0 1.5px rgb(255 255 255 / 0.18),
     0 2px 3px rgb(0 0 0 / 0.35),
@@ -1881,7 +1883,7 @@ a.karte-link:hover {
   flex-direction: column;
   font-size: 0.78rem;
   line-height: 1.2;
-  color: rgb(246 241 231 / 0.7);
+  color: rgb(240 230 212 / 0.7);
 }
 .kt-nachname {
   font-weight: 650;
@@ -1891,7 +1893,7 @@ a.karte-link:hover {
 .kt-spieler:focus-visible .kt-magnet {
   translate: 0 -4px;
   box-shadow:
-    inset 0 0 0 2px rgb(217 194 156 / 0.7),
+    inset 0 0 0 2px rgb(202 173 124 / 0.7),
     0 6px 8px rgb(0 0 0 / 0.3),
     0 18px 24px -10px rgb(0 0 0 / 0.65);
 }
@@ -1991,7 +1993,7 @@ a.kt-spieler:hover .kt-nachname {
   overflow: hidden;
   background: var(--papier);
   color: var(--ink);
-  border-top: 3px solid var(--orange);
+  border-top: 3px solid var(--braun);
   border-radius: 14px;
   box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
 }
@@ -2058,7 +2060,7 @@ a.kt-spieler:hover .kt-nachname {
   right: 0;
   text-align: center;
   font: 900 clamp(6rem, 18vw, 10rem) / 1 var(--f-titel);
-  color: rgb(246 241 231 / 0.07);
+  color: rgb(240 230 212 / 0.07);
 }
 .kt-dialog[data-rolle='g'] .ktd-platz-nr {
   color: rgb(227 148 106 / 0.14);
@@ -2066,7 +2068,7 @@ a.kt-spieler:hover .kt-nachname {
 .ktd-silhouette {
   position: relative;
   width: 78%;
-  fill: rgb(246 241 231 / 0.14);
+  fill: rgb(240 230 212 / 0.14);
 }
 .ktd-platz-text {
   position: absolute;
@@ -2074,7 +2076,7 @@ a.kt-spieler:hover .kt-nachname {
   font: 650 0.68rem/1 var(--f-text);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(246 241 231 / 0.6);
+  color: rgb(240 230 212 / 0.6);
 }
 .ktd-text {
   display: flex;
@@ -2087,7 +2089,7 @@ a.kt-spieler:hover .kt-nachname {
   font: 650 0.72rem/1.2 var(--f-text);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 .ktd-nr {
   font: 900 4.2rem/0.9 var(--f-titel);
@@ -2113,7 +2115,7 @@ a.kt-spieler:hover .kt-nachname {
   color: var(--navy);
   font-weight: 650;
   text-decoration: underline;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--braun);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -2265,7 +2267,7 @@ a.kt-spieler:hover .kt-nachname {
   color: var(--navy);
 }
 .ist-meister .erfolg-saison {
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 .erfolg-titel {
   display: flex;
@@ -2280,8 +2282,8 @@ a.kt-spieler:hover .kt-nachname {
   gap: 0.25rem;
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
-  background: rgb(185 97 42 / 0.12);
-  color: var(--orange-text);
+  background: rgb(142 81 28 / 0.12);
+  color: var(--braun-text);
   font: 650 0.68rem/1 var(--f-text);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2338,7 +2340,7 @@ a.kt-spieler:hover .kt-nachname {
   color: var(--ink-2);
 }
 .kf-pflicht {
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 .kf-feld input,
 .kf-feld textarea {
@@ -2366,7 +2368,7 @@ a.kt-spieler:hover .kt-nachname {
 .kf-feld textarea:focus-visible {
   outline: none;
   border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgb(185 97 42 / 0.35);
+  box-shadow: 0 0 0 3px rgb(142 81 28 / 0.35);
 }
 .kf-feld [aria-invalid] {
   border-color: var(--rot);
@@ -2432,7 +2434,7 @@ a.kt-spieler:hover .kt-nachname {
   color: var(--navy);
   font-weight: 650;
   text-decoration: underline;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--braun);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -2482,7 +2484,7 @@ a.kt-spieler:hover .kt-nachname {
   pointer-events: none;
 }
 .fm-rot {
-  stroke: rgb(212 46 39 / 0.22);
+  stroke: rgb(184 58 43 / 0.22);
   stroke-width: 7;
 }
 .fm-blau {
@@ -2511,16 +2513,17 @@ a.kt-spieler:hover .kt-nachname {
   flex-direction: column;
   align-items: flex-start;
 }
-.fuss-marke strong {
+.fuss-marke p strong {
   font: 850 2.1rem/0.95 var(--f-titel);
   text-transform: uppercase;
 }
-.fuss-marke span {
+/* Nur die Textzeilen: Der Magnet daneben besteht selbst aus spans (Schatten, Glanz) */
+.fuss-marke p span {
   margin-top: 0.3rem;
   font-size: 0.92rem;
   color: rgb(255 255 255 / 0.72);
 }
-.fuss-marke .fuss-seit {
+.fuss-marke p .fuss-seit {
   margin-top: 0.45rem;
   font: 650 0.72rem/1 var(--f-text);
   letter-spacing: 0.16em;
@@ -2545,7 +2548,7 @@ a.kt-spieler:hover .kt-nachname {
   color: #fff;
   font-weight: 600;
   text-decoration: none;
-  background: linear-gradient(var(--orange), var(--orange)) 0 100% / 0 2px no-repeat;
+  background: linear-gradient(var(--braun), var(--braun)) 0 100% / 0 2px no-repeat;
   transition: background-size 0.3s var(--ease);
 }
 .fuss-nav a:hover {
@@ -2592,7 +2595,7 @@ a.kt-spieler:hover .kt-nachname {
 }
 .fuss-unten a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--braun);
 }
 
 /* ================= Responsive ================= */
@@ -2775,7 +2778,7 @@ a.kt-spieler:hover .kt-nachname {
   text-decoration: none;
 }
 .zurueck:hover {
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 .titelbild {
   display: block;
@@ -2830,23 +2833,23 @@ a.kt-spieler:hover .kt-nachname {
   margin-top: 0.35em;
 }
 .prose li::marker {
-  color: var(--orange);
+  color: var(--braun);
 }
 .prose a,
 .ueber-lead a {
   color: var(--navy);
   font-weight: 600;
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--braun);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 .prose a:hover {
-  color: var(--orange-text);
+  color: var(--braun-text);
 }
 .prose blockquote {
   margin-inline: 0;
   padding-left: 1.1rem;
-  border-left: 4px solid var(--orange);
+  border-left: 4px solid var(--braun);
   font-size: 1.15em;
   color: var(--ink-2);
 }

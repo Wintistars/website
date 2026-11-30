@@ -91,7 +91,9 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
    - [ ] Teamfoto und Spielerporträts (erst 2027, bis dahin Platzhalter)
 10. [ ] Editoren im Sanity-Projekt einladen
 11. [x] Design: Entwurf B «Taktiktafel» gewählt und umgesetzt (2026-10-04), Entwürfe A/C entfernt
-   - [ ] Logo als Vektordatei (aktuell Rasterbild-Platzhalter `public/logo-platzhalter.webp`); Favicons (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) sind daraus zugeschnitten und beim Austausch neu zu erzeugen
+   - [x] Logo als Vektordatei (2026-11-30): `public/logo.svg`, Original `docs/logo/wintistars_logo_2026.ai`; Favicons (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) daraus erzeugt mit `node docs/logo/favicons.mjs`.
+     Farben ans Logo angeglichen: `--braun` #8e511c (vorher `--orange`), `--sand` #caad7c, `--creme` #f0e6d4; `--rot` gedämpft (#b83a2b),
+     nur noch für Eisfeld-Markierung, roten Marker und Fehlerzustände
    - [x] Kontaktformular aktiviert (2026-11-28): Versand über Resend, Empfänger `KONTAKT_AN` = `ehcwintistars@gmx.ch`.
      Ohne eigene Domain: Das Resend-Konto läuft auf `ehcwintistars@gmx.ch`, Absender ist `onboarding@resend.dev` – Resend
      liefert so nur an die Konto-Adresse, also genau ans Club-Postfach. Antworten gehen per Reply-To an die Besucher.
@@ -134,5 +136,4 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
 - `main` ist noch **nicht** geschützt (Branch-Protection fehlt, Stand 2026-10-03). Trotzdem immer Branch + PR.
 - GitHub pausiert geplante Workflows (`rebuild.yml`) nach 60 Tagen ohne Commits → dann in Actions wieder aktivieren.
 - SIHF-Export ist nicht offiziell dokumentiert; bei Formatänderung `src/lib/sihf.ts` anpassen (Build-Log zeigt `[sihf]`-Warnung).
-- Logo als Vektordatei beschaffen (Original), danach Farben/Design-Tokens in `src/styles/global.css` festlegen.
 - Live-Vorschau von Entwürfen (Sanity Presentation/Visual Editing): braucht eine SSR-Vorschau-Umgebung. Noch nicht eingerichtet.
