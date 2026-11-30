@@ -1,5 +1,7 @@
 # build output
 dist/
+# lokale Sanity-Sicherung (scripts/sanity-backup.mjs)
+sanity-backup/
 # generated types
 .astro/
 

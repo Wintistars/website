@@ -1,14 +1,20 @@
 import { defineField, defineType } from 'sanity';
 import { bildField, richTextField, slugField } from './fields';
 
+/** Feste ID der Startseite (Adresse «home»): Sie lässt sich im Studio weder löschen noch umbenennen (siehe sanity.config.ts). */
+export const HOME_ID = 'seite-home';
+
+// Adressen, die die Website selbst belegt: feste Routen (src/pages/) und Weiterleitungen (public/_redirects).
+const RESERVIERT = ['news', 'spielplan', 'galerie', 'team', 'club', 'kontakt', 'spieler', 'api', '404'];
+
 export const seite = defineType({
   name: 'seite',
   title: 'Seite',
   type: 'document',
-  description: 'Allgemeine Seite (Club, Kontakt …). Adresse «home» = Inhalt der Startseite.',
+  description: 'Allgemeine Seite. Die Seite «Startseite» (Adresse «home») liefert den Inhalt der Startseite.',
   fields: [
     defineField({ name: 'titel', title: 'Titel', type: 'string', validation: (rule) => rule.required() }),
-    slugField('titel'),
+    slugField('titel', { reserviert: RESERVIERT, gesperrtFuerId: HOME_ID }),
     bildField('titelbild', 'Titelbild', {
       description: 'Grosses Bild oben auf der Seite. Auf der Startseite der Hintergrund des Kopfbereichs.',
     }),

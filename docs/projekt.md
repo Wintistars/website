@@ -34,6 +34,7 @@ Vorbild für einen professionellen Auftritt: <https://www.ehc-winterthur.ch>.
 | Code | GitHub-Repo <https://github.com/Wintistars/website> (Organisation «Wintistars»), `main` geschützt, Pull Requests | |
 | Hosting | **Cloudflare Pages** (Free) – Build `npm run build`, Output `dist` | 500 Builds/Monat. Netlify Free verworfen (nur ca. 20 Deploys/Monat), Vercel Hobby verbietet kommerzielle Nutzung (Sponsoren). |
 | Rebuild | Sanity-Webhook (create/update/delete) → Deploy-Hook von Cloudflare Pages; zusätzlich GitHub Action `rebuild.yml` täglich 04:00 UTC und Mo 22:45 UTC | Inhalte gehen ohne Entwickler live; SIHF-Resultate kommen ohne Webhook. |
+| Sicherung | GitHub Action `sanity-backup.yml` sonntags: alle veröffentlichten Dokumente und Originalbilder als Artefakt (90 Tage), ohne Token | Editoren sind Administratoren und können löschen; Sanity Free bewahrt den Verlauf nur kurz auf. Wiederherstellen: README → «Sicherung der Inhalte». |
 | Studio-Deploy | GitHub Action `studio-deploy.yml` bei Änderungen unter `studio/` auf `main` | Editoren sehen neue Felder ohne manuellen Deploy. CI installiert auch die Root-Pakete (der Studio-Build liest die Root-`tsconfig`). |
 | Spielplan | Meisterschaft automatisch aus dem CSV-Export des SIHF Game Centers (beim Build, `src/lib/sihf.ts`), Plausch-/Turnierspiele als Sanity-Typ `spiel`; täglicher Rebuild per GitHub Action | Kein Abtippen. Export ist nicht offiziell dokumentiert: Fällt er aus, fehlen nur die Meisterschaftsspiele (Warnung im Build-Log). Zusätzlich Kalender-Abo `/spielplan.ics`. |
 | Bilder | Sanity-Bild-CDN (`src/lib/image.ts`, `SanityPicture`) | Keine Bilder im Repo; Grössen/Formate on the fly, Hotspot-Zuschnitt. |
@@ -89,6 +90,8 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
    - [x] Plauschspiele (16) und Abschlussturnier der Saison 2026/27 von <https://www.wintistars.ch/spielplan> übernommen
    - Seiten `club` und `kontakt` entfallen: seit dem Design «Taktiktafel» Abschnitte der Startseite (`#club`, `#kontakt`)
    - [ ] Teamfoto und Spielerporträts (erst 2027, bis dahin Platzhalter)
+   - Jahrgang der Spieler entfernt (2026-11-30): Feld und Daten gelöscht, weil das öffentliche Dataset sie mit vollem
+     Namen abfragbar machte und die Website sie nie zeigte
 10. [ ] Editoren im Sanity-Projekt einladen
 11. [x] Design: Entwurf B «Taktiktafel» gewählt und umgesetzt (2026-10-04), Entwürfe A/C entfernt
    - [x] Logo als Vektordatei (2026-11-30): `public/logo.svg`, Original `docs/logo/wintistars_logo_2026.ai`; Favicons (`favicon.ico`, `icon-192.png`, `apple-touch-icon.png`) daraus erzeugt mit `node docs/logo/favicons.mjs`.
@@ -140,7 +143,13 @@ Siehe [README → Systeme und Konten](../README.md#systeme-und-konten) (einzige 
 
 ## Offene Punkte
 
+- Sanity-Webhook «Cloudflare Rebuild» (sanity.io/manage → API → Webhooks) prüfen: Filter soll nur Inhaltstypen treffen
+  (keine `sanity.imageAsset`), sonst startet jedes hochgeladene Foto einen Build. Jedes veröffentlichte Dokument löst einen
+  eigenen Build aus; bei mehreren gleichzeitig lehnt Cloudflare einzelne Aufrufe ab (harmlos, der letzte Build zählt).
+- Sanity: Plan nach Ende des Growth-Trials prüfen (Free), zweiten Administrator einladen, Token «Local Development»
+  (alle Rollen) löschen oder einschränken, falls `npx sanity login` genügt.
+
 - `main` ist noch **nicht** geschützt (Branch-Protection fehlt, Stand 2026-10-03). Trotzdem immer Branch + PR.
-- GitHub pausiert geplante Workflows (`rebuild.yml`) nach 60 Tagen ohne Commits → dann in Actions wieder aktivieren.
+- GitHub pausiert geplante Workflows (`rebuild.yml`, `sanity-backup.yml`) nach 60 Tagen ohne Commits → dann in Actions wieder aktivieren.
 - SIHF-Export ist nicht offiziell dokumentiert; bei Formatänderung `src/lib/sihf.ts` anpassen (Build-Log zeigt `[sihf]`-Warnung).
 - Live-Vorschau von Entwürfen (Sanity Presentation/Visual Editing): braucht eine SSR-Vorschau-Umgebung. Noch nicht eingerichtet.

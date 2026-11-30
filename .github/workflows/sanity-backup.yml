@@ -1,0 +1,31 @@
+# Sichert wöchentlich alle veröffentlichten Inhalte aus Sanity (Dokumente und Originalbilder) als Artefakt.
+# Grund: Im Free-Plan sind alle Editoren Administratoren (können löschen), und Sanity bewahrt den Verlauf nur kurz auf.
+# Braucht kein Secret: Das Dataset ist öffentlich. Herunterladen: Actions → «Sanity-Sicherung» → Lauf → Artifacts.
+# Wiederherstellen: README → «Sicherung der Inhalte».
+name: Sanity-Sicherung
+
+on:
+  schedule:
+    # Sonntag 03:00 UTC
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/sanity-backup.mjs sanity-backup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sanity-backup-${{ github.run_id }}
+          path: sanity-backup
+          # Höchstwert bei GitHub: 90 Tage → es liegen immer rund 12 Wochenstände vor.
+          retention-days: 90
+          if-no-files-found: error

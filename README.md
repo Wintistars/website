@@ -92,8 +92,23 @@ Optional für lokale Skripte/CLI mit Schreibrechten in Sanity: `cp .env.example 
 - **Studio:** `.github/workflows/studio-deploy.yml` deployt bei Änderungen unter `studio/` auf `main`.
 - GitHub-Secrets: `SANITY_AUTH_TOKEN` (nur Rolle «Deploy Studio»), `CLOUDFLARE_DEPLOY_HOOK`.
 
+## Sicherung der Inhalte
+
+`.github/workflows/sanity-backup.yml` sichert jeden Sonntag alle veröffentlichten Inhalte aus Sanity: `data.ndjson`
+(alle Dokumente) und `assets/` (Originalbilder). Die Sicherung liegt 90 Tage als Artefakt unter GitHub → Actions →
+«Sanity-Sicherung» → Lauf → Artifacts. Von Hand: Workflow dort mit «Run workflow» starten oder lokal
+`node scripts/sanity-backup.mjs` (schreibt nach `sanity-backup/`, braucht kein Token). Entwürfe sind nicht enthalten.
+
+Wiederherstellen (aus `studio/`, mit `npx sanity login`):
+
+- Gelöschte oder überschriebene Dokumente: betroffene Zeilen aus `data.ndjson` in eine Datei kopieren, dann
+  `npx sanity dataset import <datei.ndjson> production --replace`. Alles zurückspielen: ganze `data.ndjson` importieren.
+- Wurden auch Bilder gelöscht: Die Dateien aus `assets/` im Studio neu hochladen und in den Dokumenten wieder auswählen
+  (der Import stellt nur die Dokumente wieder her, nicht die Bilddateien).
+
 ## Content-Modell
 
 Siehe [studio/schemaTypes/](studio/schemaTypes/). Die Startseite zeigt die Seite mit der Adresse `home`.
+Die Seite «Startseite» (ID `seite-home`) lässt sich im Studio nicht löschen und ihre Adresse nicht ändern.
 Der Club hat ein Team: «Teaminfos & Kader» (`team`, Seite `/team/`) und «Spielplan – Einstellungen» (`spielplan`,
 SIHF-Link für die Meisterschaftsspiele) gibt es im Studio je genau einmal.

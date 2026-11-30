@@ -22,12 +22,12 @@ export const client = createClient({
 const image = (field: string) => `${field}{..., "dimensions": asset->metadata.dimensions}`;
 const richText = (field: string) => `${field}[]{..., _type == "image" => {..., "dimensions": asset->metadata.dimensions}}`;
 
-const spielerFields = `_id, name, nummer, position, funktion, jahrgang, ${image('portrait')}`;
+const spielerFields = `_id, name, nummer, position, funktion, ${image('portrait')}`;
 
 export function getNews(limit?: number): Promise<News[]> {
   const range = limit ? `[0...${limit}]` : '';
   return client.fetch(
-    `*[_type == "news" && defined(slug.current)] | order(datum desc) ${range} {
+    `*[_type == "news" && defined(slug.current)] | order(datum desc, _createdAt desc) ${range} {
       _id, titel, "slug": slug.current, datum, lead, ${image('bild')}, ${richText('text')}
     }`,
   );
