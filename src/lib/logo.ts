@@ -1,3 +1,3 @@
-// Vorläufig: Logo als Rasterbild, bis die originalgetreue Vektordatei vorliegt (siehe docs/projekt.md).
-// Beim Austausch nur diesen Pfad ändern (z. B. auf '/logo.svg').
-export const LOGO = '/logo-platzhalter.webp';
+// Club-Logo als Vektordatei (Original: docs/logo/wintistars_logo_2026.ai, daraus public/logo.svg).
+// Das Badge füllt die ganze Zeichenfläche (Kreis bis an den Rand).
+export const LOGO = '/logo.svg';

@@ -1,6 +1,6 @@
 ---
 // Club-Logo als runder Magnet an der Taktiktafel.
-// Das Bild bleibt unverändert, es wird nur auf den sauberen Kreis (47.5 %) beschnitten;
+// Das Bild bleibt unverändert: Das Badge füllt die Zeichenfläche und sitzt mit 2.5 % Rand genau im Kreis (47.5 %);
 // Schatten, Rand und Glanz kommen per CSS auf eigenen Ebenen.
 import { LOGO } from '../lib/logo';
 
@@ -42,6 +42,8 @@ const { size = '48px', alt = 'Logo EHC Wintistars', class: klasse, ring, eager =
     position: relative;
     width: 100%;
     height: 100%;
+    box-sizing: border-box;
+    padding: 2.5%;
     clip-path: circle(47.5%);
   }
   .m-schatten,

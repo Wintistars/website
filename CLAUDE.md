@@ -36,7 +36,7 @@ GitHub-Secrets: `SANITY_AUTH_TOKEN` (Studio-Deploy), `CLOUDFLARE_DEPLOY_HOOK` (t
   (Startseite und `/team/`); Gruppierung/Sortierung in `src/lib/kader.ts`
 - `src/components/spiele/` (Nächstes Spiel, Spieltabelle), `src/components/club/` (Erfolge, Eckdaten, Kontakt),
   `Galerie.astro`, `NewsKarte.astro`, `SektionKopf.astro`, `Magnet.astro` (Logo), `Eismaschine.astro`
-- `src/lib/logo.ts` – Pfad zum Logo (noch Rasterbild-Platzhalter; beim Vektor-Logo nur hier ändern)
+- `src/lib/logo.ts` – Pfad zum Logo (`public/logo.svg`; Original und Favicon-Skript in `docs/logo/`)
 - `src/components/richtext/` – Portable Text (Rich Text) inkl. Bildern
 - `functions/api/kontakt.ts` – Cloudflare Pages Function für das Kontaktformular (Versand über Resend)
 - `src/pages/` – Routen: `/`, `/news/`, `/news/[slug]`, `/spielplan`, `/spielplan.ics`, `/galerie`,
@@ -62,8 +62,8 @@ GitHub-Secrets: `SANITY_AUTH_TOKEN` (Studio-Deploy), `CLOUDFLARE_DEPLOY_HOOK` (t
 
 - Editoren haben **keinen GitHub-Zugang**: Inhalte gehören nach Sanity, nicht ins Repo.
   Keine Bilder/Texte hart codieren, die sich ändern können. Studio-Texte für Nicht-Techniker formulieren.
-- Logo nur als originalgetreue Vektordatei verwenden, nie aus Fotos nachbauen (aktuell Platzhalter, `src/lib/logo.ts`).
-  Farben = Tokens auf `.d` in `src/styles/site.css` (Trikotfarben Navy/Orange/Sand/Crème).
+- Logo nur als originalgetreue Vektordatei verwenden, nie aus Fotos nachbauen (`public/logo.svg`, Original in `docs/logo/`).
+  Farben = Tokens auf `.d` in `src/styles/site.css` (Navy sowie die Logofarben Braun/Sand/Crème; Rot nur für Eisfeld-Markierung, roten Marker und Fehler).
 - Änderungen immer per Branch + Pull Request auf `main` (Branch-Protection ist noch nicht aktiv). Yves merged selbst.
 - UI-Texte auf Deutsch (de-CH, «ss» statt «ß»).
 - Aufbau, Systeme, Konten (welches Login besitzt was), Tokens/Hooks: einzige Quelle ist `README.md` → «Systeme und Konten».
